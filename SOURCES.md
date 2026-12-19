@@ -4,6 +4,8 @@
 
 These public references explain the building blocks. The benchmark numbers come from separate measurements. The documentation does not supply a ready-made profile or validate the performance of this combination.
 
+For specific public implementations, see the [component reference table](DEPENDENCIES.md).
+
 ## Preparing geometry
 
 Start with Apple's [Metal compute command encoder](https://developer.apple.com/documentation/metal/mtlcomputecommandencoder) and [render command encoder](https://developer.apple.com/documentation/metal/mtlrendercommandencoder). Follow one batch of geometry from compute output to indexed drawing. Identify the vertex range, the index range, the last reader and the point at which storage can be reused.

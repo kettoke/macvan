@@ -4,7 +4,9 @@
 
 **13.80 native FPS over 30 seconds.** The renderer delivered 414 original frames and zero generated frames. MetalFX Temporal reconstructed a 1664 × 936 output from a 960 × 544 input. The test machine had a 16-core M1 Pro GPU and 32 GB of unified memory.
 
-The strongest result another renderer team can act on is the geometry comparison. Preparing geometry in compute before drawing indexed triangles delivered **13.28 native FPS** across two runs. Processing it in the native mesh path delivered **10.65 FPS** across two runs. Both used interpolation. This comparison is separate from the 13.80 FPS observation.
+**Quality matters for comparison.** The reference used half crowd and traffic density, a 0.7 draw-distance multiplier and estimated indirect lighting. Selected ray work was omitted while acceleration structure construction was held back. [Review the effective settings](CONFIGURATION.md) before comparing FPS.
+
+The strongest repeatable result was the geometry comparison. Preparing geometry in compute before drawing indexed triangles delivered **13.28 native FPS** across two runs. Processing it in the native mesh path delivered **10.65 FPS** across two runs. Both used interpolation. This comparison is separate from the 13.80 FPS observation.
 
 ### What the best run showed
 
@@ -21,6 +23,13 @@ The strongest result another renderer team can act on is the geometry comparison
 Here, native counts original rendered presentations. It says nothing about whether the input resolution matches the output. The highest sampled on-screen counter reading was 14.0 FPS. That reading came after the measurement window. The four-second result comes independently from timestamps.
 
 The best run used a stationary camera. Mouse capture ended during loading and the foreground pose differed from the paired run. Treat 13.80 as a single observed result. A sustained traversal result and an isolated gain from disabling interpolation both remain open questions.
+
+## Reproduce the setup
+
+1. [Start with a working renderer](SETUP.md) and check the [public component references and prerequisites](DEPENDENCIES.md).
+2. [Match the configuration](CONFIGURATION.md), distinguishing observed behavior from requested settings.
+3. [Trace one frame](ARCHITECTURE.md) and [implement missing behavior](IMPLEMENTATION.md).
+4. [Verify each stage](CHECKPOINTS.md) and [isolate failures](TROUBLESHOOTING.md) before measuring.
 
 ## Reference setup
 
