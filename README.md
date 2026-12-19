@@ -1,0 +1,36 @@
+# macvan
+
+## Rendering a fixed outdoor scene on Apple M1 Pro
+
+**13.80 native FPS over 30 seconds.** The renderer delivered 414 original frames and zero generated frames. MetalFX Temporal reconstructed a 1664 × 936 output from a 960 × 544 input. The test machine had a 16-core M1 Pro GPU and 32 GB of unified memory.
+
+The strongest result another renderer team can act on is the geometry comparison. Preparing geometry in compute before drawing indexed triangles delivered **13.28 native FPS** across two runs. Processing it in the native mesh path delivered **10.65 FPS** across two runs. Both used interpolation. This comparison is separate from the 13.80 FPS observation.
+
+### What the best run showed
+
+| Measure | Observation |
+|---|---:|
+| Original frames in the measurement window | 414 |
+| Generated frames in the same window | 0 |
+| Time per original frame from throughput | 72.46 ms |
+| Native frame interval, 95th / 99th percentile | 91.7 / 100.0 ms |
+| Best four seconds | 56 frames, 14.00 FPS |
+| Start of that interval after the timing origin | 30.037 s |
+| Mean GPU cycle / occupied time | 72.434 / 71.846 ms |
+| Mean unoccupied time per GPU cycle | 0.588 ms |
+
+Here, native counts original rendered presentations. It says nothing about whether the input resolution matches the output. The highest sampled on-screen counter reading was 14.0 FPS. That reading came after the measurement window. The four-second result comes independently from timestamps.
+
+The best run used a stationary camera. Mouse capture ended during loading and the foreground pose differed from the paired run. Treat 13.80 as a single observed result. A sustained traversal result and an isolated gain from disabling interpolation both remain open questions.
+
+## Reading order
+
+1. [Find the relevant Metal documentation](SOURCES.md) and identify which features your renderer already has.
+2. [Reconstruct the rendering path](RENDERING.md) starting with geometry, then synchronization, arithmetic and presentation.
+3. [Run the porch benchmark](PORCH.md) with a fixed starting state, repeatable timing and independent checks.
+4. [Read the comparisons](RESULTS.md) before choosing which changes to carry over. Each test has its own control.
+5. [Diagnose discrepancies](VALIDATION.md) when timings, geometry, exposure or frame pacing disagree.
+
+For a first experiment, keep the same temporal reconstruction and interpolation settings in both variants. Change only the geometry path. Count actual draws on each path, check for missing geometry and compare the two pairs in opposite order. If the geometry path already matches, measure GPU occupancy before choosing the next experiment.
+
+This is a text-only field report. It describes a combined experimental build. No single public release has been verified to reproduce the complete configuration. The measurements cover one device and one scene.
