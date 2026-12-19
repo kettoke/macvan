@@ -48,3 +48,9 @@ The best run used a stationary camera. Mouse capture ended during loading and th
 For a first experiment, keep the same temporal reconstruction and interpolation settings in both variants. Change only the geometry path. Count actual draws on each path, check for missing geometry and compare the two pairs in opposite order. If the geometry path already matches, measure GPU occupancy before choosing the next experiment.
 
 This is a text-only field report. It describes a combined experimental build. No single public release has been verified to reproduce the complete configuration. The measurements cover one device and one scene.
+
+## Planning the next comparison
+
+- [Experiments that did not justify adoption](EXPERIMENTS.md) separates measured regressions from inconclusive changes and failed correctness checks.
+- [Choosing the next optimization](DECISIONS.md) walks through CPU submission, GPU work, overlap and presentation pacing.
+- [Shared benchmark worksheet](BENCHMARK.md) provides a blank four-run report for comparing renderer changes across Apple Silicon devices.
