@@ -15,16 +15,15 @@ The porch is a fixed outdoor viewpoint with a shaded wall, open sky, a railing, 
 
 ## One run
 
-| Time | Action |
+| Phase | Procedure |
 |---|---|
-| Before zero | Load the same starting state. Leave the camera untouched. Confirm the transition into temporal rendering. |
-| Zero | Use the first recorded presentation following activation of temporal reconstruction. Loading screens and process launch are outside this clock. |
-| 0 to 30 s | Let the opening camera transition and caches settle. Apply any planned warm-up-only change. Confirm the effective mode before scoring. |
-| 30 to 60 s | Include the event at 30 seconds and exclude an event exactly at 60. Do not move, open a menu or change settings. |
-| 31, 41, 51 and 61 s | Check framing, brightness, foreground pose, geometry and the on-screen counter. The last observation checks continuity after the window. |
-| Around 64 s | End the short trial after the final check and complete timestamp collection. Preserve the result before launching the next variant. |
+| Load | Restore the starting state. Leave the camera untouched. Confirm temporal rendering. |
+| Warm-up | Allow 30 seconds from the first presentation after temporal activation. Apply planned mode changes here and verify them before scoring. |
+| Measurement | Score the next 30 seconds. Include the opening boundary and exclude the closing boundary. Leave camera, menus and settings untouched. |
+| Visual checks | Take the first local reading one second into scoring. Repeat every ten seconds for four readings. The last checks continuity after scoring. |
+| Completion | Keep logging for four seconds after scoring. Confirm complete evidence before launching the next variant. |
 
-The window ends early enough to avoid a later idle-camera change observed around 71 seconds. A different scene may have a different idle timer. If the camera moves during scoring, reject the run rather than choosing a more favorable interval afterward.
+Choose a window that ends before automatic camera movement. Reject a run if the camera changes during scoring. Keep the same window for every variant.
 
 ## Confirm the run was comparable
 
@@ -40,11 +39,11 @@ Require the sky to exceed the wall by at least 60 levels. Reject a shift of more
 
 Count original presentations inside the 30-second window and divide by 30. Divide 30,000 milliseconds by the same count for the time per frame implied by throughput. Compute displayed throughput separately from all presentations. Avoid averaging rounded counter readings.
 
-Require the first original event by second 31 and the last at or after second 59, with logging through second 60. Reject duplicate original timestamps. Form gaps between successive original events inside the window. With 414 events there are 413 internal gaps. Round gaps to 0.001 ms, sort them and use the nearest-rank percentile, rounding the rank upward. Count gaps strictly longer than 100 ms. Repeat the pacing calculation for all presentations.
+Require an original event within one second of each edge inside the scoring window and continuous logging through its end. Reject duplicate original timestamps. Form gaps between successive original events inside the window. With 414 events there are 413 internal gaps. Round gaps to 0.001 ms, sort them and use the nearest-rank percentile, rounding the rank upward. Count gaps strictly longer than 100 ms. Repeat the pacing calculation for all presentations.
 
-For the best four seconds, retain microsecond timestamp precision. Consider starts at each original presentation from second 30 up to second 56 and explicitly include second 56. Include the left endpoint and exclude the right. Choose the largest count, break ties with the earliest start and divide by four. A single additional frame changes this figure by 0.25 FPS. For the full window one frame changes the rate by about 0.033 FPS.
+For the best four seconds, retain microsecond timestamp precision. Start a window at each original presentation that leaves four full seconds of coverage. Also test the last four seconds ending at the closing boundary. Include the left endpoint and exclude the right. Choose the largest count, break ties with the earliest start and divide by four. A single additional frame changes this figure by 0.25 FPS. For the full window one frame changes the rate by about 0.033 FPS.
 
-A useful check is a uniform stream of 40 presentations per second alternating original and generated frames. In 30 seconds it must yield 600 originals, 20 native FPS, 40 displayed FPS, 50 ms native gaps and a four-second peak of 20 FPS starting at second 30.
+A useful check is a uniform stream of 40 presentations per second alternating original and generated frames. In 30 seconds it must yield 600 originals, 20 native FPS, 40 displayed FPS, 50 ms native gaps and a four-second peak of 20 FPS at the opening boundary.
 
 ## Compare independent launches
 

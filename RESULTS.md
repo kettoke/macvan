@@ -8,12 +8,12 @@ Unless otherwise indicated, each count covers 30 seconds of original presentatio
 
 These four launches used warm caches, the same porch view and motion-vector interpolation. The renderer reported actual compute geometry work on the pull path and no pull traffic on the native mesh path. Native FPS always excludes interpolation, whichever geometry path is active.
 
-| Order and geometry | Frames | FPS | Best 4 s at start | Median GPU ms | Native p95 / p99 ms | Gaps over 100 ms |
+| Order and geometry | Frames | FPS | Best 4 s FPS | Median GPU ms | Native p95 / p99 ms | Gaps over 100 ms |
 |---|---:|---:|---|---:|---:|---:|
-| 1 · Compute preparation | 399 | 13.30 | 13.75 at 36.75 s | 74.3 | 100.0 / 116.7 | 16 |
-| 2 · Native mesh | 320 | 10.67 | 11.00 at 30.26 s | 92.9 | 125.0 / 133.3 | 53 |
-| 3 · Native mesh | 319 | 10.63 | 11.00 at 32.93 s | 93.3 | 116.7 / 125.0 | 36 |
-| 4 · Compute preparation | 398 | 13.27 | 13.75 at 51.81 s | 74.5 | 108.3 / 108.3 | 21 |
+| 1 · Compute preparation | 399 | 13.30 | 13.75 | 74.3 | 100.0 / 116.7 | 16 |
+| 2 · Native mesh | 320 | 10.67 | 11.00 | 92.9 | 125.0 / 133.3 | 53 |
+| 3 · Native mesh | 319 | 10.63 | 11.00 | 93.3 | 116.7 / 125.0 | 36 |
+| 4 · Compute preparation | 398 | 13.27 | 13.75 | 74.5 | 108.3 / 108.3 | 21 |
 
 Compute preparation delivered 797 original frames across the two windows. Native mesh delivered 639. This is **24.7 percent more frames** relative to the native mesh baseline, saving about **18.6 ms per frame**. Both pairs improved in the same direction. Long gaps fell from 89 to 37 across equal total durations. The highest sampled HUD values in order were 13.4, 10.7, 10.6 and 13.4 FPS, each from four observations including one after scoring.
 

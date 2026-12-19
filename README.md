@@ -15,7 +15,6 @@ The strongest result another renderer team can act on is the geometry comparison
 | Time per original frame from throughput | 72.46 ms |
 | Native frame interval, 95th / 99th percentile | 91.7 / 100.0 ms |
 | Best four seconds | 56 frames, 14.00 FPS |
-| Start of that interval after the timing origin | 30.037 s |
 | Mean GPU cycle / occupied time | 72.434 / 71.846 ms |
 | Mean unoccupied time per GPU cycle | 0.588 ms |
 
@@ -23,7 +22,22 @@ Here, native counts original rendered presentations. It says nothing about wheth
 
 The best run used a stationary camera. Mouse capture ended during loading and the foreground pose differed from the paired run. Treat 13.80 as a single observed result. A sustained traversal result and an isolated gain from disabling interpolation both remain open questions.
 
-## Reading order
+## Reference setup
+
+| Component | Setting |
+|---|---|
+| Input and output | 960 × 544 to 1664 × 936, nominal scale 58 percent |
+| Reconstruction | Temporal, sharpening 75, automatic exposure |
+| Presentation | Vertical synchronization on, no additional rate target |
+| Interpolation | Off during scoring for the 414-frame test, on for both geometry variants |
+| Geometry | Compute preparation ahead of indexed draws, clip distances and linked pipelines included |
+| Temporary storage | 1024 MiB ring, reuse fenced against vertex reads |
+| Scheduling | Concurrent compute, explicit exposure dependency, deferred barriers |
+| Clears and passes | Compatible clears batched, render-pass merging off |
+| Precision | Ordinary legacy products, simplified float edge handling, nearest-even half narrowing |
+| Comparison | Fixed porch view, warm each path, 30 seconds of warm-up and 30 seconds of scoring |
+
+## Test documents
 
 1. [Find the relevant Metal documentation](SOURCES.md) and identify which features your renderer already has.
 2. [Reconstruct the rendering path](RENDERING.md) starting with geometry, then synchronization, arithmetic and presentation.

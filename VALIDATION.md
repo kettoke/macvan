@@ -40,4 +40,4 @@ In two diagnostic samples, two candidate implementations agreed exactly with one
 
 ## What to report back
 
-Report the hardware class, memory, renderer revision, actual input and output sizes, cache state, camera and pose, interpolation mode, launch order and original counts for every window. Include p95, p99, gaps over 100 ms, best four seconds with start time, and any rejected trials with reasons. Describe which visual checks passed and which remain open. Aggregate numbers and written observations are enough for an initial comparison.
+Report the hardware class, memory, renderer revision, actual input and output sizes, cache state, camera and pose, interpolation mode, launch order and original counts for every window. Include p95, p99, gaps over 100 ms, best four-second throughput, and any rejected trials with reasons. Describe which visual checks passed and which remain open. Aggregate numbers and written observations are enough for an initial comparison.
